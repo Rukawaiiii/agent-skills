@@ -16,7 +16,7 @@
   const EYES = ['#5b3a2e', '#2a1e1c', '#8a5a2b', '#3e6b5a', '#4d5f8a', '#7a3a5a', '#9a7a3a'];
 
   const S = {
-    name: '', skin: 'light', eye: '#5b3a2e', hair: { style: 'wavy', color: '#3a2420' },
+    name: '', skin: 'light', eye: '#5b3a2e', hair: { style: 'curls', color: '#2a1d1c' },
     outfit: Object.assign({}, LOOKS[0].o), saved: null, unlocked: [], flags: {}, chapter: 0,
     ranks: {}, lastRank: 'B', ptr: 0, done: false
   };

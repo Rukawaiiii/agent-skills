@@ -2,12 +2,12 @@
 (function () {
   const CHARS = {
     tich: {
-      name: 'Lâm Tịch', hair: { style: 'halfup', color: '#16121a' }, eye: '#3b2a26', skin: 'light',
+      name: 'Lâm Tịch', hair: { style: 'long', color: '#16121a' }, eye: '#3b2a26', skin: 'light',
       outfits: {
         default: { top: 't_blouse_puff@#f3ece2', bottom: 'b_aline_midi@#c9b6a0', shoes: 's_ballet@#e9d9cc', head: 'h_butterfly' },
         arrival: { dress: 'x_plain', shoes: 's_sneaker@#d9d4cf', head: 'h_butterfly' },
-        school: { top: 't_school_shirt', bottom: 'b_pleat_plaid', outer: 'o_blazer_navy', neck: 'n_tie_school', shoes: 's_loafer', head: 'h_butterfly' },
-        wet: { top: 't_school_shirt@#e3e8ee', bottom: 'b_pleat_plaid', neck: 'n_tie_school', shoes: 's_loafer', head: 'h_butterfly' },
+        school: { top: 't_school_shirt', bottom: 'b_pleat_plaid', outer: 'o_blazer_navy', neck: 'n_bow_navy', shoes: 's_loafer_navy', head: 'h_butterfly' },
+        wet: { top: 't_school_shirt@#e3e8ee', bottom: 'b_pleat_plaid', neck: 'n_bow_navy', shoes: 's_loafer_navy', head: 'h_butterfly' },
         ball: { dress: 'd_ballgown_blue@sparkle:#e9def2:#ffffff', shoes: 's_heels_nude', head: 'h_butterfly' },
         spare: { dress: 'd_ballgown_blue@sparkle:#fff4e6:#e9cf9c', shoes: 's_heels_nude', head: 'h_butterfly', neck: 'n_pearls' },
         beach: { dress: 'd_sundress@floral:#dbe9f7:#ffffff:#9fc4ea', shoes: 's_sandal', head: 'h_butterfly' },
@@ -68,9 +68,9 @@
   };
 
   const LOOKS = [
-    { name: 'Sáng chủ nhật ở nhà', o: { top: 't_blouse_puff', bottom: 'b_aline_midi', shoes: 's_ballet', head: 'h_headband' } },
+    { name: 'Nắng trong thư viện', o: { top: 't_blouse_bow', bottom: 'b_floral_pleat', outer: 'o_cardigan_blue', shoes: 's_loafer_cream' } },
     { name: 'Sinh nhật tiểu thư', o: { dress: 'd_birthday', shoes: 's_glass', head: 'h_tiara', neck: 'n_pearls', bag: 'g_clutch' } },
-    { name: 'Đồng phục Thánh Lan', o: { top: 't_school_shirt', bottom: 'b_pleat_plaid', outer: 'o_blazer_navy', neck: 'n_tie_school', shoes: 's_loafer', bag: 'g_school' } },
+    { name: 'Ngày tựu trường', o: { top: 't_school_shirt', bottom: 'b_pleat_plaid', outer: 'o_blazer_navy', neck: 'n_bow_navy', shoes: 's_loafer_navy' } },
     { name: 'Thủy thủ ngọt ngào', o: { top: 't_sailor', bottom: 'b_pleat_plaid', neck: 'n_ribbon_red', shoes: 's_mary', head: 'h_ribbon_white' } },
     { name: 'Hắc thiên nga', o: { dress: 'd_black_gown', neck: 'n_choker', shoes: 's_heels_black', bag: 'g_clutch' } },
     { name: 'Thiên kim băng giá', o: { dress: 'd_ballgown_blue', head: 'h_tiara', shoes: 's_glass', neck: 'n_pearls' } },
@@ -97,6 +97,8 @@
     { name: 'Halter đỏ', o: { top: 't_halter', bottom: 'b_leather_mini', shoes: 's_heels_black', neck: 'n_choker' } },
     { name: 'Sage dịu dàng', o: { dress: 'd_shirtdress', shoes: 's_ankle', bag: 'g_tote', neck: 'n_pendant' } },
     { name: 'Hồng tweed', o: { top: 't_cami', bottom: 'b_pleat_white', outer: 'o_tweed', shoes: 's_ballet', head: 'h_bow_pink' } },
+    { name: 'Chuyến đi Vân Khê', o: { top: 't_tee_white', bottom: 'b_jeans_light', outer: 'o_bomber_cream', shoes: 's_sneaker' } },
+    { name: 'Đồng phục cà vạt', o: { top: 't_school_shirt', bottom: 'b_pleat_plaid', outer: 'o_blazer_navy', neck: 'n_tie_school', shoes: 's_loafer', bag: 'g_school' } },
     { name: 'Mùa đông đầu tiên', o: { top: 't_knit', bottom: 'b_wide', outer: 'o_furcoat', shoes: 's_boots', neck: 'n_scarf' } }
   ];
 

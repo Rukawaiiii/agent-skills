@@ -87,8 +87,10 @@
     else if (type === 'tweed') body = `<rect width="6" height="6" fill="${a}"/><path d="M0 0L6 6M6 0L0 6" stroke="${b}" stroke-width=".7" opacity=".7"/><circle cx="3" cy="3" r=".7" fill="${c3 || '#fff'}"/>`;
     else if (type === 'sparkle') body = `<rect width="14" height="14" fill="${a}"/><g fill="${b}"><circle cx="3" cy="4" r=".8"/><circle cx="10" cy="2" r=".6"/><circle cx="7" cy="9" r=".9"/><circle cx="12" cy="12" r=".6"/><circle cx="2" cy="12" r=".5"/></g>`;
     else if (type === 'denim') body = `<rect width="6" height="6" fill="${a}"/><path d="M0 6L6 0" stroke="${b}" stroke-width=".8" opacity=".5"/>`;
-    const sz = type === 'floral' ? 18 : type === 'plaid' ? 16 : type === 'sparkle' ? 14 : type === 'dot' || type === 'gingham' ? 10 : type === 'stripe' ? 8 : 6;
-    PATS[id] = `<pattern id="${id}" width="${sz}" height="${sz}" patternUnits="userSpaceOnUse">${body}</pattern>`;
+    else if (type === 'tartan') body = `<rect width="20" height="20" fill="${a}"/><rect x="0" y="0" width="8" height="20" fill="${b}" opacity=".55"/><rect x="0" y="0" width="20" height="8" fill="${b}" opacity=".55"/><path d="M13 0V20M0 13H20" stroke="${c3 || '#e9e2cf'}" stroke-width=".7" opacity=".85"/><path d="M4 0V20M0 4H20" stroke="${c3 || '#e9e2cf'}" stroke-width=".35" opacity=".6"/>`;
+    else if (type === 'knit') body = `<rect width="4" height="6" fill="${a}"/><path d="M1 0L2 3L3 0M1 3L2 6L3 3" stroke="${b}" stroke-width=".5" fill="none" opacity=".55"/>`;
+    const sz = type === 'tartan' ? 20 : type === 'knit' ? 4 : type === 'floral' ? 18 : type === 'plaid' ? 16 : type === 'sparkle' ? 14 : type === 'dot' || type === 'gingham' ? 10 : type === 'stripe' ? 8 : 6;
+    PATS[id] = `<pattern id="${id}" width="${sz}" height="${type === 'knit' ? 6 : sz}" patternUnits="userSpaceOnUse">${body}</pattern>`;
     return { fill: `url(#${id})`, base: a };
   }
   function G(d, c, extra) {
@@ -150,6 +152,12 @@
   function skirtPath(B, kind, w, hem, half) {
     const xw = bx(B, w) - 1;
     const segs = [[100, w], ['L', xw, w]];
+    if (kind === 'pleat') {
+      segs.push(['Q', bx(B, w + 22) - 5, w + 26, 100 - half, hem]);
+      const n = 7;
+      for (let i = 1; i <= n; i++) { const x = 100 - half + half * i / n; segs.push(['L', x, hem + (i % 2 ? 4 : 0) + i * 0.6]); }
+      return sym(segs);
+    }
     if (kind === 'pencil') { segs.push(['Q', 70, 214, 72, 232]); segs.push(['L', 78, hem]); segs.push(['L', 100, hem]); return sym(segs); }
     if (kind === 'ball') { segs.push(['Q', 64, w + 26, 100 - half, hem]); segs.push(['Q', 100 - half * 0.5, hem + 8, 100, hem + 8]); return sym(segs); }
     if (kind === 'mermaid') { segs.push(['Q', 71, 212, 73, 236]); segs.push(['Q', 80, 320, 82, 360]); segs.push(['Q', 74, 420, 100 - half, hem]); segs.push(['Q', 80, hem + 5, 100, hem + 5]); return sym(segs); }
@@ -240,7 +248,7 @@
 
   // bottoms (female)
   const sk = (kind, w, hem, half, c, pl, extra) => G(skirtPath(F, kind, w, hem, half), c) + (pl ? pleats(F, w, hem, half, shade(baseOf(c), -35), pl) : '') + (extra || '');
-  def('b_pleat_plaid', 'bottom', 'Váy xếp ly kẻ caro', ['school', 'preppy'], 'plaid:#26304f:#5a3242:#d8c27a', (c) => sk('aline', 188, 270, 38, c, 8), { unlock: 2 });
+  def('b_pleat_plaid', 'bottom', 'Váy xếp ly kẻ caro', ['school', 'preppy'], 'tartan:#232a46:#4a5378:#e9e2cf', (c) => sk('pleat', 188, 272, 44, c, 12) + G('M81,186L119,186L119,194L81,194Z', c), { unlock: 2 });
   def('b_plaid_red', 'bottom', 'Mini caro đỏ', ['preppy', 'cute', 'vintage'], 'plaid:#8f1d2c:#2b2032:#e8d27c', (c) => sk('aline', 188, 258, 36, c, 7), { unlock: 2 });
   def('b_pleat_white', 'bottom', 'Váy tennis trắng', ['sporty', 'cute', 'summer'], '#f9f9f6', (c) => sk('aline', 188, 256, 37, c, 8), { unlock: 5 });
   def('b_aline_midi', 'bottom', 'Chân váy chữ A midi', ['elegant', 'vintage', 'sweet'], '#d9c3a3', (c) => sk('aline', 188, 360, 50, c, 0), { unlock: 0 });
@@ -339,6 +347,22 @@
   def('g_tote', 'bag', 'Tote canvas', ['casual', 'summer'], '#efe6d2', (c) => `<path d="M140,236Q148,220 156,236" fill="none" stroke="#8a6f4f" stroke-width="2"/>` + G('M134,236L162,236L166,282L130,282Z', c) + `<text x="148" y="262" font-size="6" text-anchor="middle" fill="#8a6f4f" font-family="serif">L</text>`, { unlock: 1 });
   def('g_school', 'bag', 'Cặp da Thánh Lan', ['school', 'preppy'], '#6b4026', (c) => `<path d="M126,118L74,214" stroke="#4a2c1a" stroke-width="2.4"/>` + G('M56,206L90,206L90,236L56,236Z', c) + G('M56,206L90,206L88,220L58,220Z', shade(c, -10)) + '<rect x="71" y="218" width="4" height="4" fill="#d9b85c"/>', { unlock: 2 });
 
+  // ---------- reference-style items ----------
+  const bowShape = (c, x, y, s) => { const p = paint(c), st = shade(p.base, -30); return `<g transform="translate(${x} ${y}) scale(${s || 1})"><path d="M-2,2C-6,12 -9,22 -11,31L-5,30C-4,21 -2,11 0,3Z M2,2C6,12 9,22 11,31L5,30C4,21 2,11 0,3Z" fill="${p.fill}" stroke="${st}" stroke-width=".8"/><path d="M0,0C-8,-9 -21,-10 -21,-1C-21,7 -8,6 0,0Z M0,0C8,-9 21,-10 21,-1C21,7 8,6 0,0Z" fill="${p.fill}" stroke="${st}" stroke-width=".8"/><path d="M-6,-2Q-12,-4 -16,-1M6,-2Q12,-4 16,-1" stroke="${st}" stroke-width=".6" fill="none" opacity=".7"/><ellipse rx="3.6" ry="3.2" fill="${p.fill}" stroke="${st}" stroke-width=".8"/></g>`; };
+  def('n_bow_navy', 'neck', 'Nơ cổ kẻ navy', ['school', 'preppy', 'cute'], 'tartan:#232a46:#4a5378:#e9e2cf', (c) => bowShape(c, 100, 118, .8), { unlock: 2 });
+  def('t_blouse_bow', 'top', 'Sơ mi nơ lụa trắng', ['sweet', 'elegant', 'preppy', 'school'], '#fbfaf6', (c) => top(F, 'crew', 190, c, 246, collar(c) + bowShape('#f7f2e8', 100, 118, .9), { cuff: 1, loose: 1 }), { unlock: 0 });
+  def('o_cardigan_blue', 'outer', 'Cardigan len xanh sương', ['sweet', 'cozy', 'casual', 'preppy'], 'knit:#adc4e6:#8aa6cf', (c) => outer(F, 204, c, { collarless: 1, lapelY: 204, loose: 6, extra: MIR(line('M76,200L96,200', '#8aa6cf', 3, 'opacity=".7"')) + [0, 1, 2, 3].map(i => `<circle cx="95" cy="${140 + i * 18}" r="1.8" fill="#f1ebdf" stroke="#9a8f80" stroke-width=".5"/>`).join('') }), { unlock: 0 });
+  def('b_floral_pleat', 'bottom', 'Chân váy xếp ly hoa xanh', ['sweet', 'vintage', 'elegant', 'casual'], 'floral:#f4eee2:#a9bde0:#7f98c6', (c) => sk('pleat', 186, 374, 60, c, 14) + G('M81,184L119,184L119,193L81,193Z', '#ece4d4'), { unlock: 0 });
+  def('s_loafer_cream', 'shoes', 'Loafer kem + tất trắng', ['sweet', 'preppy', 'casual', 'vintage'], '#efe6d6', (c) => MIR(socksL(408, '#fbfbf9') + shoeL(c, 'flat') + line('M83,443L93,443', '#c9a24a', 1.4) + '<ellipse cx="86" cy="448" rx="2" ry="1" fill="#fff" opacity=".7"/>'), { unlock: 0 });
+  def('s_loafer_navy', 'shoes', 'Loafer nâu + tất navy cao', ['school', 'preppy'], '#3a2218', (c) => MIR(socksL(344, '#262c47') + shoeL(c, 'flat') + line('M83,443L94,443', '#1c0f0a', 1) + '<ellipse cx="86" cy="448" rx="2.2" ry="1.1" fill="#fff" opacity=".45"/>'), { unlock: 2 });
+  def('t_tee_white', 'top', 'Áo thun trắng', ['casual', 'street', 'summer'], '#fbfbf8', (c) => top(F, 'crew', 194, c, 158), { unlock: 1 });
+  def('b_jeans_light', 'bottom', 'Jeans ống suông xanh nhạt', ['casual', 'street'], 'denim:#aec5e0:#8eaacd', (c) => G(pantsPath(F, 'wide', 188), c) + line('M84,192Q86,206 80,212M116,192Q114,206 120,212', '#7f9cc2', .8) + line('M88,250L84,440M112,250L116,440', '#94afd2', .7), { unlock: 1 });
+  def('o_bomber_cream', 'outer', 'Bomber kem sọc tay', ['casual', 'street', 'sporty', 'cozy'], '#f1ebde', (c) => {
+    let st = ''; for (let y = 128; y <= 236; y += 12) st += (y === 128 ? 'M' : 'L') + P(lerpK(F.armO, y) - 6, y);
+    let st2 = ''; for (let y = 128; y <= 236; y += 12) st2 += (y === 128 ? 'M' : 'L') + P(lerpK(F.armO, y) - 3, y);
+    return outer(F, 214, c, { collarless: 1, lapelY: 214, loose: 6, extra: MIR(line(st, '#2b3150', 1.8) + line(st2, '#2b3150', 1.8) + G('M74,208L96,208L96,216L74,216Z', '#e2dccd')) + line('M100,120L100,214', '#c9c0ad', .8) });
+  }, { unlock: 1 });
+
   // ---------- male items ----------
   const mtop = (neck, hem, c, sl, extra, opt) => top(M, neck, hem, c, sl, extra, opt);
   const mcollar = (c) => MIR(`<path d="M99.5,114L90,106L82,120L96,126Z" fill="${c}" stroke="${shade(c, -25)}" stroke-width="1"/>`);
@@ -358,6 +382,7 @@
   // ---------- hair ----------
   const HAIR_F = {
     long: { name: 'Thẳng dài', back: 'M68,48C60,80 60,170 62,252Q100,264 138,252C140,170 140,80 132,48Z', front: 'curtain' },
+    curls: { name: 'Xoăn bồng dài', back: 'M64,42C36,70 40,112 32,152C26,190 44,216 34,250C30,274 44,292 40,308Q72,322 100,316Q128,322 160,308C156,292 170,274 166,250C156,216 174,190 168,152C160,112 164,70 136,42Z', front: 'curtain', locks: 1 },
     wavy: { name: 'Xoăn sóng', back: 'M68,48C54,90 64,130 56,170C50,204 66,232 58,264Q100,280 142,264C134,232 150,204 144,170C136,130 146,90 132,48Z', front: 'curtain', waves: 1 },
     halfup: { name: 'Buộc nửa', back: 'M68,48C60,80 60,170 62,246Q100,258 138,246C140,170 140,80 132,48Z', front: 'side' },
     pony: { name: 'Đuôi ngựa cao', back: 'M106,20C144,6 160,40 150,92C146,130 152,170 136,214C132,172 128,132 125,102C122,70 116,42 106,28Z', front: 'slick' },
@@ -394,19 +419,57 @@
     const st = HAIR_F[h.style] || HAIR_F.long;
     if (layer === 'back') {
       let s = '';
-      if (st.back) s += `<path d="${st.back}" fill="${col}" stroke="${d}" stroke-width="1"/><path d="${st.back}" fill="url(#${UID}hs)"/>`;
+      if (st.back) s += `<path d="${st.back}" fill="${col}" stroke="${d}" stroke-width="1"/><path d="${st.back}" fill="url(#${UID}hs)"/>` + (st.locks ? MIR(`<path d="M62,120C54,150 62,176 54,204C50,224 58,246 54,270M70,140C64,170 70,200 64,230" stroke="${d}" stroke-width=".9" fill="none" opacity=".8"/>`) : '');
       if (st.bun) s += `<circle cx="100" cy="10" r="15" fill="${col}" stroke="${d}"/><path d="M90,6Q100,0 110,8" stroke="${shade(col, 22)}" stroke-width="2" fill="none"/>`;
       if (st.twin) s += MIR(`<path d="M72,40C46,58 40,120 50,190C54,214 62,228 58,244C72,220 76,182 74,140C72,100 76,70 82,50Z" fill="${col}" stroke="${d}"/><circle cx="72" cy="46" r="4" fill="#d84d6a"/>`);
       return s;
     }
     let s = hairFront(st.front, col);
     if (st.braid) s += Array.from({ length: 9 }, (_, i) => `<ellipse cx="${72 + i * 0.6}" cy="${104 + i * 13}" rx="7" ry="8" fill="${col}" stroke="${d}"/>`).join('') + `<circle cx="77" cy="222" r="3" fill="#d84d6a"/>`;
+    if (st.locks) {
+      const lock = `<path d="M70,40C54,50 46,74 48,98C50,118 40,134 44,156C48,176 38,194 44,214C48,232 40,244 48,256C56,262 64,252 64,240C66,224 58,210 62,192C66,172 58,156 64,136C68,118 64,90 72,60Z" fill="${col}" stroke="${d}" stroke-width=".9"/>`
+        + `<path d="M58,100C52,120 58,140 52,160C48,180 56,198 50,220M64,150C60,170 64,186 58,206" stroke="${d}" stroke-width=".9" fill="none" opacity=".75"/><path d="M62,62C54,84 58,100 54,118M56,170C52,186 56,196 52,210" stroke="${shade(col, 32)}" stroke-width="1.8" fill="none" opacity=".45"/>`;
+      s = MIR(lock) + s;
+    }
     if (st.waves) s += MIR(`<path d="M66,100Q62,112 68,122Q64,132 70,140" fill="none" stroke="${d}" stroke-width="1"/>`);
     return s;
   }
 
   // ---------- face ----------
+  function faceF(expr, skin) {
+    const ink = '#3a2226';
+    let s = '';
+    s += MIR(`<ellipse cx="82" cy="80" rx="7.5" ry="4" fill="#f2919f" opacity="${expr === 'bl' ? .6 : .3}"/>`);
+    const browD = { ang: 'M80,53Q87,52 94.5,56', sad: 'M80,56Q87,52 94.5,52', sh: 'M80,51Q87,47 94.5,50', cry: 'M80,56Q87,52 94.5,52' }[expr] || 'M80,54.5Q87,51 94.5,53.5';
+    s += MIR(`<path d="${browD}" stroke="#5a3a30" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>`);
+    if (expr === 'h') s += MIR(line('M80,67Q87,62 95.5,66.5', ink, 1.9) + line('M80,67L78,65.6', ink, 1.2) + line('M95.5,66.5L97.4,65', ink, 1.2));
+    else {
+      const wide = expr === 'sh', low = expr === 'cold' || expr === 'smk' || expr === 'sad' || expr === 'cry';
+      const top = wide ? 'M79,66.5Q87,57.5 96,65' : 'M79,67Q87,59 96,65.5';
+      const eyeD = top + (wide ? 'Q88,75.5 79,66.5Z' : 'Q88,74 79,67Z');
+      const cid = UID + 'ec';
+      let e = `<path d="${eyeD}" fill="#fbf7f4"/><clipPath id="${cid}"><path d="${eyeD}"/></clipPath><g clip-path="url(#${cid})"><circle cx="87.6" cy="66.8" r="${wide ? 4.2 : 5.5}" fill="url(#${UID}iris)"/><circle cx="87.6" cy="66.8" r="${wide ? 1.6 : 2.4}" fill="#1a0f10"/><circle cx="85.8" cy="64.6" r="1.6" fill="#fff"/><circle cx="89.6" cy="69" r=".7" fill="#fff" opacity=".85"/>${low ? `<rect x="78" y="56" width="20" height="${expr === 'smk' || expr === 'cold' ? 8.6 : 7.4}" fill="${shade(skin, -6)}"/>` : ''}</g>`;
+      e += `<path d="${low ? (expr === 'smk' || expr === 'cold' ? 'M79,66.6Q87,62.6 96,65.4' : 'M79,66.8Q87,61.4 96,65.6') : top}" stroke="${ink}" stroke-width="2.1" fill="none" stroke-linecap="round"/>`;
+      e += line('M95.5,65.8L97.6,64.2', ink, 1.4) + line('M80,66.6L78.2,65.3', ink, 1);
+      e += line(wide ? 'M80.5,62.4Q87,55.6 95,61.6' : 'M80.5,62.8Q87,56.8 95,62', shade(skin, -28), .8, 'opacity=".7"');
+      e += line(wide ? 'M81.5,70.6Q88,76.2 94.5,68.8' : 'M82,70.6Q88,74.6 94.5,68.4', shade(skin, -30), .7, 'opacity=".6"');
+      s += MIR(e);
+    }
+    s += `<path d="M101.2,73.5Q102.8,78.5 100.8,81" stroke="${shade(skin, -22)}" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M98.4,81.6Q100,82.6 101.8,81.6" stroke="${shade(skin, -30)}" stroke-width=".8" fill="none" stroke-linecap="round"/>`;
+    const up = 'M95,87.6Q97.5,86.2 100,87.1Q102.5,86.2 105,87.6Q100,88.7 95,87.6Z', lo = 'M95.6,87.9Q100,91.8 104.4,87.9Q100,88.9 95.6,87.9Z';
+    if (expr === 'h') s += `<path d="M93.5,86Q100,94.5 106.5,86Q100,87.6 93.5,86Z" fill="#8c2f3c"/><path d="M95.5,89.4Q100,92.6 104.5,89.4Q100,93.4 95.5,89.4Z" fill="#e98a96"/><path d="M95,86.6Q100,88.6 105,86.6L104.4,87.6Q100,89 95.6,87.6Z" fill="#fff"/>`;
+    else if (expr === 'sh') s += `<ellipse cx="100" cy="89" rx="2.8" ry="3.6" fill="#7a2a35"/><path d="M97.2,87.6Q100,85.6 102.8,87.6" stroke="#c9606f" stroke-width="1" fill="none"/>`;
+    else if (expr === 's' || expr === 'bl') s += `<path d="M94.2,86.6Q100,90.2 105.8,86.6Q100,92.6 94.2,86.6Z" fill="#c9606f"/><path d="M96.5,89.6Q100,91 103.5,89.6" stroke="#f0a2ad" stroke-width=".8" fill="none"/>`;
+    else if (expr === 'smk') s += `<path d="M95,88Q101,88.6 106,85.4Q103,90.6 95.6,88.6Z" fill="#c9606f"/><path d="M95,88Q100,87.4 106,85.4" stroke="#a84858" stroke-width=".7" fill="none"/>`;
+    else if (expr === 'sad' || expr === 'cry' || expr === 'ang') s += `<path d="M95.5,89.4Q100,86.8 104.5,89.4Q100,88.8 95.5,89.4Z" fill="#c9606f" stroke="#b05060" stroke-width=".6"/><path d="M96.6,89.8Q100,91.4 103.4,89.8" stroke="#de8290" stroke-width="1" fill="none"/>`;
+    else s += `<path d="${up}" fill="#c9606f"/><path d="${lo}" fill="#de8290"/><path d="M98.4,89.4Q100,90 101.6,89.4" stroke="#fff" stroke-width=".6" opacity=".7" fill="none"/>`;
+    if (expr === 'bl') s += MIR(line('M76,79L79,77M80,80L83,78', '#e0606f', .8));
+    if (expr === 'cry') s += MIR(`<path d="M84,72Q82,84 84,94Q87,86 86,72Z" fill="#9fd3f2" opacity=".85"/>`);
+    s += MIR(`<path d="M72.5,77v5" stroke="#d9b85c" stroke-width=".8"/><path d="M72.5,82l-1.8,3l1.8,3l1.8,-3z" fill="#e7c873"/><circle cx="72.5" cy="90.4" r="1.7" fill="#fbf3e6" stroke="#d9b85c" stroke-width=".5"/>`);
+    return s;
+  }
   function face(B, expr, eye, skin, female) {
+    if (female) return faceF(expr, skin);
     const ink = '#2a1a1f', lip = female ? '#c55b6b' : '#a7675d';
     let s = '';
     const brows = {
@@ -470,9 +533,10 @@
       s = r ? r.it.draw(r.col) : '';
     } else {
       const hair = o.hair || { style: 'long', color: '#2b2024' };
-      s += renderHair(B, hair, 'back');
+      const HK = female ? .84 : .87, HT = `translate(100 100) scale(${HK}) translate(-100 -100)`;
+      s += `<g transform="${HT}">` + renderHair(B, hair, 'back') + '</g>';
       // body
-      s += MIR(`<path d="${legPath(B)}" fill="${skin}" stroke="${sd}" stroke-width=".8"/>`);
+      s += MIR(`<path d="${legPath(B)}" fill="${skin}" stroke="${sd}" stroke-width=".8"/><path d="${legPath(B)}" fill="url(#${UID}sk)"/>` + line('M83,333Q88,337 93,333', sd, .8, 'opacity=".5"'));
       s += MIR(`<ellipse cx="${B.foot[0]}" cy="${B.foot[1]}" rx="7" ry="5" fill="${skin}" stroke="${sd}" stroke-width=".8"/>`);
       s += MIR(`<path d="${armPath(B)}" fill="${skin}" stroke="${sd}" stroke-width=".8"/>`);
       const torso = female ? sym([[100, 106], ['Q', 93, 106, 92, 111], ['Q', 78, 113, 67, 120], ['Q', 63, 129, 69, 143], ['Q', 77, 168, 82, 190], ['Q', 74, 206, 73, 226], ['L', 100, 248]])
@@ -492,13 +556,15 @@
       s += MIR(`<ellipse cx="${B.hand[0]}" cy="${B.hand[1]}" rx="${B.hand[2]}" ry="${B.hand[3]}" fill="${skin}" stroke="${sd}" stroke-width=".8"/>`);
       s += draw('bag');
       // head
+      s += `<g transform="${HT}">`;
       s += MIR(`<ellipse cx="71" cy="70" rx="4" ry="7" fill="${skin}" stroke="${sd}" stroke-width=".8"/>`);
       s += `<path d="M72,58C72,86 86,100 100,100C114,100 128,86 128,58C128,34 116,22 100,22C84,22 72,34 72,58Z" fill="${skin}" stroke="${sd}" stroke-width=".8"/>`;
       s += face(B, o.expr || 'n', o.eye || '#5b3a2e', skin, female);
       s += renderHair(B, hair, 'front');
       s += draw('head');
+      s += '</g>';
     }
-    const defs = `<defs><linearGradient id="${UID}sh" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient><linearGradient id="${UID}hs" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>${Object.values(PATS).join('')}</defs>`;
+    const defs = `<defs><linearGradient id="${UID}sh" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient><linearGradient id="${UID}hs" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="${UID}iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(o.eye || '#5b3a2e', -60)}"/><stop offset=".55" stop-color="${o.eye || '#5b3a2e'}"/><stop offset="1" stop-color="${shade(o.eye || '#5b3a2e', 40)}"/></linearGradient><linearGradient id="${UID}sk" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>${Object.values(PATS).join('')}</defs>`;
     const vb = opt.viewBox || '0 0 200 480';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMax meet" class="${opt.cls || ''}">${defs}${s}</svg>`;
   }
